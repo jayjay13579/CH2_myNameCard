@@ -1,0 +1,141 @@
+/* 페이지 클래스에 그리드 */
+.page {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr 150px;
+  grid-template-rows: 200px auto 40px auto 40px auto 40px auto 100px;
+  grid-template-areas:
+    "header header header header"
+    "profileimg info about comment"
+    "menu intereststitle intereststitle comment"
+    "menu interests interests comment"
+    "menu hobbiestitle hobbiestitle comment"
+    "menu hobbies hobbies comment"
+    "menu petstitle petstitle comment"
+    "contact pets pets comment"
+    "footer footer footer footer";
+  min-height: 100dvh;
+  gap: 25px;
+}
+
+.page > * {
+  font-family: "Times New Roman", Times, serif;
+  color: dimgray;
+  align-content: start;
+  padding: 10px;
+}
+
+.header {
+  grid-area: header;
+  background-color: #f4baa3;
+  color: dimgray;
+  padding: 20px;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+}
+
+.profileimg {
+  grid-area: profileimg;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+  padding: 5px;
+}
+
+.info {
+  grid-area: info;
+}
+
+.about {
+  grid-area: about;
+}
+
+.comment {
+  grid-area: comment;
+  background-color: #619dc6;
+  padding: 15px;
+  color: aliceblue;
+}
+
+/* 메뉴 */
+
+.menu {
+  grid-area: menu;
+  display: flex;
+  flex-direction: column;
+  line-height: 4;
+  align-items: center;
+  justify-content: center;
+  background-color: #f4f0e2;
+  padding: 30px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: dimgray;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* 관심사 */
+
+.interests {
+  grid-area: interests;
+}
+
+.intereststitle {
+  grid-area: intereststitle;
+  background-color: #a6c8e2;
+  padding: 10px;
+}
+
+.intereststitle h3 {
+  margin: 0;
+}
+
+.hobbies {
+  grid-area: hobbies;
+}
+
+.hobbiestitle {
+  grid-area: hobbiestitle;
+  background-color: #a6c8e2;
+  padding: 10px;
+}
+
+.hobbiestitle h3 {
+  margin: 0;
+}
+
+.contact {
+  grid-area: contact;
+  line-height: 2;
+}
+
+.contact address a {
+  color: dimgray;
+}
+
+.petstitle {
+  grid-area: petstitle;
+  background-color: #a6c8e2;
+  padding: 10px;
+}
+
+.petstitle h3 {
+  margin: 0;
+}
+
+.pets {
+  display: block;
+  grid-area: pets;
+}
+
+.footer {
+  grid-area: footer;
+  text-align: end;
+  background-color: #f4baa3;
+  padding: 20px;
+}
