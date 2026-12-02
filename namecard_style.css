@@ -57,6 +57,10 @@
   color: aliceblue;
 }
 
+.list {
+  grid-area: commetslist;
+}
+
 /* 메뉴 */
 
 .menu {
