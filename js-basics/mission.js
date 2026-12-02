@@ -101,7 +101,7 @@ while (total < 300000) {
 
 console.log(`${months}개월째에 누적 ${total}원으로 30만원 이상이 됩니다.`);
 
-// 5단계. 수강생 명단을 배열로 - fee함수 필요해보이는 부분빼고 나머지만 작성
+// 5단계. 수강생 명단을 배열로 - 함수 없이 for 안에 노가다로 새로 작성해서 구현해보기
 
 const members = [
   ["이수영", "17", "토", true, true],
@@ -113,23 +113,84 @@ const members = [
 
 console.table(members);
 
-// let memberFee;
-
-// for (const m of members) {
-//   isMember = m[3];
-//   hasCoupon = m[4];
-//   console.log(`${m[0]} : ${fee}`);
-// }
+console.log("=== 수강생별 월 수강료 ===");
 
 let weekendCount = 0;
 
+const m_fees = [];
+
 for (const m of members) {
-  if (Number.isNaN(Number(m[1])) == true) {
-    console.log(`${m[0]}: 나이를 확인해주세요.`);
+  const m_name = m[0];
+  const m_ageText = m[1];
+  const m_day = m[2];
+  const m_isMember = m[3];
+  const m_hasCoupon = m[4];
+
+  // 나이 입력값 숫자 맞는지 확인
+  if (Number.isNaN(Number(m_ageText))) {
+    console.log(`${m_name}: 나이를 확인해주세요.`);
     continue;
   }
-  console.log(`${m[0]}: ${fee}`); // 함수 필요
-  if ((m[2] == "토") | (m[2] == "일")) ++weekendCount;
+
+  let m_age = Number(m_ageText);
+
+  // 연령별 기본 요금 확인
+  let m_baseFee;
+  let m_ageGroup;
+
+  if (m_age <= 19) {
+    m_baseFee = 40000;
+    m_ageGroup = "청소년";
+  } else if (m_age <= 64) {
+    m_baseFee = 60000;
+    m_ageGroup = "성인";
+  } else {
+    m_baseFee = 30000;
+    m_ageGroup = "경로";
+  }
+
+  // 주말반 추가요금 확인
+  let m_extraFee;
+  let m_classday;
+  switch (m_day) {
+    case "토":
+    case "일":
+      m_extraFee = 5000;
+      m_classday = "주말반";
+      break;
+    default:
+      m_extraFee = 0;
+      m_classday = "평일반";
+  }
+
+  // 주말반 회원 카운트에 추가
+  if (m_classday === "주말반") ++weekendCount;
+
+  // fee 계산
+  let m_fee = m_baseFee + m_extraFee;
+
+  // 회원 및 쿠폰 할인
+  if (m_isMember === true) {
+    if (m_hasCoupon === true) m_fee = Math.round(m_fee * 0.9) - 5000;
+    else m_fee = Math.round(m_fee * 0.9);
+  }
+
+  // fee를 fees 리스트로 모으기
+  m_fees.push(m_fee);
+
+  console.log(`${m_name}: ${m_fee}`);
 }
 
+let m_totalFees = 0;
+
+for (const f of m_fees) {
+  m_totalFees += f;
+}
+
+console.log(
+  `수강생 ${m_fees.length}명 · 합계 ${m_totalFees}원 · 평균 ${Math.round(m_totalFees / m_fees.length)}원`,
+);
+
 console.log(`주말반 수강생 : ${weekendCount}명`);
+
+console.log(`합계(쉼표 표시) : ${m_totalFees.toLocaleString("ko-KR")}원`);
