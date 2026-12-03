@@ -1,6 +1,6 @@
 // 5번 요금 규칙을 함수로 나누기
 
-console.log(`호이스팅 확인 : ${getBaseFee(17)}`);
+console.log(`호이스팅 확인 : ${getBaseFee(17)}원`);
 // 호이스팅 확인 : 40000
 
 function getBaseFee(age) {
